@@ -1,4 +1,6 @@
 # File Handling - Day 19
+import json
+from collections import Counter
 from pathlib import Path
 
 
@@ -26,6 +28,14 @@ for filename in files:
     lines, words = count_lines_and_words(path)
     print(f"{filename}: {lines} lines, {words} words")
 
+
 # Read the countries_data.json data file in data directory, create a function that finds the ten most spoken languages.
-def ten_most_spoken_languages(file_path):
-    # with open(file_path, "r", encoding="utf-8") as file:
+def ten_most_spoken_languages(file_path, n=10):
+    with open(file_path, "r", encoding="utf-8") as file:
+        countries = json.load(file)
+
+    language_counts = Counter(
+        language for country in countries for language in country.get("languages", [])
+    )
+
+    return [(count, language)]
