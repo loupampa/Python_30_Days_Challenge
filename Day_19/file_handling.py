@@ -50,3 +50,4 @@ json_path = (
 )
 
 print(ten_most_spoken_languages(json_path, 10))
+print(ten_most_spoken_languages(json_path, 3))
