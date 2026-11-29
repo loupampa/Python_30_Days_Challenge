@@ -38,4 +38,15 @@ def ten_most_spoken_languages(file_path, n=10):
         language for country in countries for language in country.get("languages", [])
     )
 
-    return [(count, language)]
+    return [(count, language) for language, count in language_counts.most_common(n)]
+
+
+print("#" * 70)
+script_dir = Path(__file__).resolve().parent
+json_path = (
+    script_dir / "countries_data.json"
+    if (script_dir / "countries_data.json").exists()
+    else script_dir / "data" / "countries_data.json"
+)
+
+print(ten_most_spoken_languages(json_path, 10))
