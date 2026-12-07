@@ -1,6 +1,6 @@
 # File Handling - Day 19
 import json
-from collections import Counter, sorted
+from collections import Counter
 from pathlib import Path
 
 
@@ -59,13 +59,12 @@ def most_populated_countries(file_path, n=10):
         countries = json.load(file)
 
     sorted_countries = sorted(
-        population
-        for country in countries
-        for population in country.get("population", [])
+        countries, key=lambda country: country.get("population", 0), reverse=True
     )
 
     return [
-        (sorted, population) for population, sorted in population_counts.most_common(n)
+        {"country": country["name"], "population": country["population"]}
+        for country in sorted_countries[:n]
     ]
 
 
