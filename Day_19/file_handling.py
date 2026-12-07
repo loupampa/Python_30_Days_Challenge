@@ -49,5 +49,5 @@ json_path = (
     else script_dir / "data" / "countries_data.json"
 )
 
-# print(ten_most_spoken_languages(json_path, 10))
-# print(ten_most_spoken_languages(json_path, 3))
+print(ten_most_spoken_languages(json_path, 10))
+print(ten_most_spoken_languages(json_path, 3))
