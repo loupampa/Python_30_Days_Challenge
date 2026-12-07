@@ -51,3 +51,5 @@ json_path = (
 
 print(ten_most_spoken_languages(json_path, 10))
 print(ten_most_spoken_languages(json_path, 3))
+
+# Read the countries_data.json data file in data directory, create a function that creates a list of the ten most populated countries
