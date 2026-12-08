@@ -76,3 +76,4 @@ json_path = (
     else script_dir / "data" / "countries_data.json"
 )
 print(most_populated_countries(json_path, 10))
+print(most_populated_countries(json_path, 3))
