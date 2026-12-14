@@ -77,3 +77,5 @@ json_path = (
 )
 print(most_populated_countries(json_path, 10))
 print(most_populated_countries(json_path, 3))
+
+# Extract all incoming email addresses as a list from the email_exchange_big.txt file.
