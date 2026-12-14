@@ -1,5 +1,6 @@
 # File Handling - Day 19
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -81,18 +82,24 @@ print(most_populated_countries(json_path, 3))
 
 # Extract all incoming email addresses as a list from the email_exchange_big.txt file.
 def extract_email_addresses(file_path):
+    emails = []
     with open(file_path, "r", encoding="utf-8") as file:
-        content = file.read()
+        for line in file:
+            if line.startswith("From:"):
+                match = re.search(r"[\w\.-]+@[\w\.-]+", line)
+                if match:
+                    emails.append(match.group(0))
 
-    email_addresses = set()
-    for line in content.splitlines():
-        if "@" in line:
-            parts = line.split()
-            for part in parts:
-                if "@" in part and "." in part:
-                    email_addresses.add(part.strip("<>"))
-
-    return list(email_addresses)
+    return emails
 
 
-print(extract_email_addresses("email_exchange_big.txt"))
+script_dir = Path(__file__).resolve().parent
+email_file = (
+    script_dir / "email_exchange_big.txt"
+    if (script_dir / "email_exchange_big.txt").exists()
+    else script_dir / "data" / "email_exchange_big.txt"
+)
+
+incoming_emails = extract_email_addresses(email_file)
+print(incoming_emails[:10])  # Preview first 10 incoming addresses
+print("Total count:", len(incoming_emails))
