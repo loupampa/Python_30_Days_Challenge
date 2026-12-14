@@ -78,4 +78,21 @@ json_path = (
 print(most_populated_countries(json_path, 10))
 print(most_populated_countries(json_path, 3))
 
+
 # Extract all incoming email addresses as a list from the email_exchange_big.txt file.
+def extract_email_addresses(file_path):
+    with open(file_path, "r", encoding="utf-8") as file:
+        content = file.read()
+
+    email_addresses = set()
+    for line in content.splitlines():
+        if "@" in line:
+            parts = line.split()
+            for part in parts:
+                if "@" in part and "." in part:
+                    email_addresses.add(part.strip("<>"))
+
+    return list(email_addresses)
+
+
+print(extract_email_addresses("email_exchange_big.txt"))
