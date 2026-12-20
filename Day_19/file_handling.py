@@ -100,6 +100,6 @@ email_file = (
     else script_dir / "data" / "email_exchange_big.txt"
 )
 
-# incoming_emails = extract_email_addresses(email_file)
-# print(incoming_emails[:10])  # Preview first 10 incoming addresses
-# print("Total count:", len(incoming_emails))
+incoming_emails = extract_email_addresses(email_file)
+print(incoming_emails[:10])  # Preview first 10 incoming addresses
+print("Total count:", len(incoming_emails))
