@@ -90,7 +90,7 @@ def extract_email_addresses(file_path):
                 if match:
                     emails.append(match.group(0))
 
-    return emails
+    return list(dict.fromkeys(emails))
 
 
 script_dir = Path(__file__).resolve().parent
