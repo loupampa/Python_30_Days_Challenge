@@ -95,9 +95,9 @@ def extract_email_addresses(file_path):
 
 script_dir = Path(__file__).resolve().parent
 email_file = (
-    script_dir / "email_exchange_big.txt"
-    if (script_dir / "email_exchange_big.txt").exists()
-    else script_dir / "data" / "email_exchange_big.txt"
+    script_dir / "email_exchanges_big.txt"
+    if (script_dir / "email_exchanges_big.txt").exists()
+    else script_dir / "data" / "email_exchanges_big.txt"
 )
 
 print("#" * 70)
