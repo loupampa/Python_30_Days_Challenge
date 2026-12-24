@@ -105,4 +105,33 @@ incoming_emails = extract_email_addresses(email_file)
 print(incoming_emails[:10])  # Preview first 10 incoming addresses
 print("Total count:", len(incoming_emails))
 
+
 # Find the most common words in the English language. Call the name of your function find_most_common_words, it will take two parameters - a string or a file and a positive integer, indicating the number of words. Your function will return an array of tuples in descending order. Check the output
+def find_most_common_words(file_path, n=10):
+    with open(file_path, "r", encoding="utf-8") as file:
+        text = file.read().lower()
+        words = re.findall(r"\b\w+\b", text)
+        word_counts = Counter(words)
+
+    return word_counts.most_common(n)
+
+
+# Your output should look like this
+print(find_most_common_words("sample.txt", 10))
+[
+    (10, "the"),
+    (8, "be"),
+    (6, "to"),
+    (6, "of"),
+    (5, "and"),
+    (4, "a"),
+    (4, "in"),
+    (3, "that"),
+    (2, "have"),
+    (2, "I"),
+]
+
+# Your output should look like this
+print(find_most_common_words("sample.txt", 5))
+
+[(10, "the"), (8, "be"), (6, "to"), (6, "of"), (5, "and")]
