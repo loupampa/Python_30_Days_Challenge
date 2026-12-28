@@ -122,3 +122,9 @@ script_dir = Path(__file__).resolve().parent
 print(find_most_common_words(script_dir / "email_exchanges_big.txt", 10))
 
 print(find_most_common_words(script_dir / "email_exchanges_big.txt", 25))
+
+# Create function fin_most_frequent_words and find
+##1. The ten most frequent words in obama_speech.txt
+##2. The ten most frequent words in michelle_obama_speech.txt
+##3. The ten most frequent words in donald_speech.txt
+###4. The ten most frequent words in melina_trump_speech.txt
