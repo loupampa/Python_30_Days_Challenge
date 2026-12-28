@@ -109,31 +109,18 @@ print("Total count:", len(incoming_emails))
 # Find the most common words in the English language. Call the name of your function find_most_common_words, it will take two parameters - a string or a file and a positive integer, indicating the number of words. Your function will return an array of tuples in descending order. Check the output
 def find_most_common_words(file_path, n=10):
     with open(file_path, "r", encoding="utf-8") as file:
-        text = file.read().lower()
-        words = re.findall(r"\b\w+\b", text)
-        word_counts = Counter(words)
+        text = file.read().lower()  # Read the file & convert to lowercase
+        words = re.findall(r"\b\w+\b", text)  # Extract every word/number token
+        word_counts = Counter(words)  # Count how often each token appears
 
-    return word_counts.most_common(n)
+    return [(count, word) for word, count in word_counts.most_common(n)]
+    # return word_counts.most_common(n)  # Return top n as (word,count) tuples
 
 
-# Your output should look like this
 print("#" * 70)
 script_dir = Path(__file__).resolve().parent
 print(find_most_common_words(script_dir / "email_exchanges_big.txt", 10))
-[
-    (10, "the"),
-    (8, "be"),
-    (6, "to"),
-    (6, "of"),
-    (5, "and"),
-    (4, "a"),
-    (4, "in"),
-    (3, "that"),
-    (2, "have"),
-    (2, "I"),
-]
+
 
 # Your output should look like this
-print(find_most_common_words(script_dir / "email_exchanges_big.txt", 5))
-
-[(10, "the"), (8, "be"), (6, "to"), (6, "of"), (5, "and")]
+print(find_most_common_words(script_dir / "email_exchanges_big.txt", 25))
