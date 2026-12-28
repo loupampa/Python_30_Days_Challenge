@@ -121,6 +121,4 @@ print("#" * 70)
 script_dir = Path(__file__).resolve().parent
 print(find_most_common_words(script_dir / "email_exchanges_big.txt", 10))
 
-
-# Your output should look like this
 print(find_most_common_words(script_dir / "email_exchanges_big.txt", 25))
