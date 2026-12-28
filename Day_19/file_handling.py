@@ -117,7 +117,9 @@ def find_most_common_words(file_path, n=10):
 
 
 # Your output should look like this
-print(find_most_common_words("email_exchanges_big.txt", 10))
+print("#" * 70)
+script_dir = Path(__file__).resolve().parent
+print(find_most_common_words(script_dir / "email_exchanges_big.txt", 10))
 [
     (10, "the"),
     (8, "be"),
@@ -132,6 +134,6 @@ print(find_most_common_words("email_exchanges_big.txt", 10))
 ]
 
 # Your output should look like this
-print(find_most_common_words("email_exchanges_big.txt", 5))
+print(find_most_common_words(script_dir / "email_exchanges_big.txt", 5))
 
 [(10, "the"), (8, "be"), (6, "to"), (6, "of"), (5, "and")]
